@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - TrustCheck</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .about-page {
+            padding: 130px 20px 80px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .about-page h1 {
+            font-size: 2.5rem;
+            background: var(--grad-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+        .about-tagline {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+        .about-page h2 {
+            background: var(--grad-pink);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 35px 0 14px;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        .about-page p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.85;
+            margin-bottom: 14px;
+        }
+        .about-page ul {
+            padding-left: 22px;
+            margin-bottom: 20px;
+        }
+        .about-page li {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 8px;
+            line-height: 1.7;
+        }
+        .about-page li strong { color: var(--pink-light); }
+
+        /* Creator Card */
+        .creator-card {
+            background: var(--grad-card);
+            border-radius: 22px;
+            padding: 35px;
+            border: 1px solid rgba(255,107,157,0.15);
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        .creator-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: var(--grad-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 0 30px rgba(255,107,157,0.35);
+        }
+        .creator-info h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--grad-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+        .creator-info p {
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+        }
+        .creator-info p i {
+            color: var(--orange);
+            width: 18px;
+            margin-right: 6px;
+        }
+
+        /* Tech Chips */
+        .tech-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0 25px;
+        }
+        .chip {
+            background: rgba(255,107,157,0.1);
+            border: 1px solid rgba(255,107,157,0.2);
+            color: var(--pink-light);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        /* Disclaimer box */
+        .disclaimer-box {
+            background: rgba(255,230,109,0.06);
+            border: 1px solid rgba(255,230,109,0.2);
+            border-radius: 14px;
+            padding: 20px 22px;
+            margin-top: 10px;
+        }
+        .disclaimer-box p {
+            color: var(--yellow);
+            font-size: 0.88rem;
+            margin: 0;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,107,157,0.1);
+            border: 1px solid rgba(255,107,157,0.2);
+            color: var(--pink-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 20px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+        .back-btn:hover {
+            background: rgba(255,107,157,0.2);
+            gap: 12px;
+        }
+
+        .lang-switch-about {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .lang-switch-about button {
+            background: rgba(255,107,157,0.08);
+            border: 1px solid rgba(255,107,157,0.2);
+            color: var(--pink-light);
+            font-family:'Poppins',sans-serif;
+            font-size:0.82rem;
+            font-weight:500;
+            padding:6px 18px;
+            border-radius:20px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+        .lang-switch-about button.active {
+            background: var(--grad-pink);
+            color: white;
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-alt"></i>
+                    <span class="logo-letters">TC</span>
+                </div>
+                <span class="logo-text">TrustCheck</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#how-it-works">How It Works</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="about-page">
+
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to TrustCheck
+        </a>
+
+        <!-- Language switch on about page -->
+        <div class="lang-switch-about">
+            <button class="active" id="aboutBtnEn" onclick="aboutLang('en')">🇬🇧 English</button>
+            <button id="aboutBtnHi" onclick="aboutLang('hi')">🇮🇳 हिंदी</button>
+        </div>
+
+        <h1 data-en="About TrustCheck" data-hi="TrustCheck के बारे में">About TrustCheck</h1>
+        <p class="about-tagline" data-en="A Fake Link Detector built to protect people from online scams." data-hi="लोगों को ऑनलाइन धोखाधड़ी से बचाने के लिए बनाया गया नकली लिंक डिटेक्टर।">A Fake Link Detector built to protect people from online scams.</p>
+
+        <!-- Creator Card -->
+        <div class="creator-card">
+            <div class="creator-avatar">SG</div>
+            <div class="creator-info">
+                <h3>Sejal G</h3>
+                <p><i class="fas fa-graduation-cap"></i>
+                    <span data-en="M.S Cybersecurity — Second Year" data-hi="M.S साइबर सुरक्षा — द्वितीय वर्ष">M.S Cybersecurity — Second Year</span>
+                </p>
+                <p><i class="fas fa-university"></i>
+                    <span data-en="University Department of Information Technology" data-hi="विश्वविद्यालय सूचना प्रौद्योगिकी विभाग">University Department of Information Technology</span>
+                </p>
+                <p><i class="fas fa-calendar"></i> 2024 — 2025</p>
+                <p><i class="fas fa-shield-alt"></i>
+                    <span data-en="Cybersecurity Researcher & Developer" data-hi="साइबर सुरक्षा शोधकर्ता और डेवलपर">Cybersecurity Researcher & Developer</span>
+                </p>
+            </div>
+        </div>
+
+        <h2 data-en="📌 Project Overview" data-hi="📌 परियोजना अवलोकन">📌 Project Overview</h2>
+        <p data-en="TrustCheck is a Fake Link Detector web application designed to protect users from malicious links, phishing attacks, and online scams. In today's digital world, cybercriminals distribute fake links through social media, text messages, emails, and browser notifications to steal personal information, banking credentials, and more." data-hi="TrustCheck एक नकली लिंक डिटेक्टर वेब एप्लिकेशन है जो उपयोगकर्ताओं को दुर्भावनापूर्ण लिंक, फ़िशिंग हमलों और ऑनलाइन घोटालों से बचाने के लिए बनाया गया है। आज की डिजिटल दुनिया में, साइबर अपराधी सोशल मीडिया, टेक्स्ट संदेश, ईमेल और ब्राउज़र नोटिफिकेशन के माध्यम से नकली लिंक वितरित करते हैं।">TrustCheck is a Fake Link Detector web application designed to protect users from malicious links, phishing attacks, and online scams. In today's digital world, cybercriminals distribute fake links through social media, text messages, emails, and browser notifications to steal personal information, banking credentials, and more.</p>
+
+        <h2 data-en="🔍 How Detection Works" data-hi="🔍 पहचान कैसे काम करती है">🔍 How Detection Works</h2>
+        <p data-en="TrustCheck performs 12 comprehensive security checks:" data-hi="TrustCheck 12 व्यापक सुरक्षा जांच करता है:">TrustCheck performs 12 comprehensive security checks:</p>
+        <ul>
+            <li><strong data-en="SSL Certificate" data-hi="SSL प्रमाणपत्र">SSL Certificate</strong> — <span data-en="Checks HTTPS encryption" data-hi="HTTPS एन्क्रिप्शन की जांच">Checks HTTPS encryption</span></li>
+            <li><strong data-en="Domain Reputation" data-hi="डोमेन प्रतिष्ठा">Domain Reputation</strong> — <span data-en="Matches against trusted domain database" data-hi="विश्वसनीय डोमेन डेटाबेस से मिलान">Matches against trusted domain database</span></li>
+            <li><strong data-en="Suspicious TLD" data-hi="संदिग्ध TLD">Suspicious TLD</strong> — <span data-en="Flags high-risk domain extensions" data-hi="उच्च जोखिम वाले डोमेन एक्सटेंशन को चिह्नित करता है">Flags high-risk domain extensions</span></li>
+            <li><strong data-en="Phishing Keywords" data-hi="फ़िशिंग कीवर्ड">Phishing Keywords</strong> — <span data-en="Scans URL for common phishing terms" data-hi="URL में सामान्य फ़िशिंग शब्दों की जांच">Scans URL for common phishing terms</span></li>
+            <li><strong data-en="Brand Impersonation" data-hi="ब्रांड नकल">Brand Impersonation</strong> — <span data-en="Identifies fake brand URLs" data-hi="नकली ब्रांड URL की पहचान">Identifies fake brand URLs</span></li>
+            <li><strong data-en="URL Length" data-hi="URL लंबाई">URL Length</strong> — <span data-en="Flags excessively long URLs" data-hi="अत्यधिक लंबे URL को चिह्नित करता है">Flags excessively long URLs</span></li>
+            <li><strong data-en="IP Address" data-hi="IP पता">IP Address</strong> — <span data-en="URLs with direct IP are suspicious" data-hi="सीधे IP वाले URL संदिग्ध हैं">URLs with direct IP are suspicious</span></li>
+            <li><strong data-en="Subdomain Analysis" data-hi="सबडोमेन विश्लेषण">Subdomain Analysis</strong> — <span data-en="Too many subdomains suggest manipulation" data-hi="बहुत अधिक सबडोमेन हेरफेर का संकेत देते हैं">Too many subdomains suggest manipulation</span></li>
+            <li><strong data-en="Special Characters" data-hi="विशेष अक्षर">Special Characters</strong> — <span data-en="Unusual characters may indicate attacks" data-hi="असामान्य अक्षर हमले का संकेत दे सकते हैं">Unusual characters may indicate attacks</span></li>
+            <li><strong data-en="URL Shortener" data-hi="URL शॉर्टनर">URL Shortener</strong> — <span data-en="Identifies hidden destination URLs" data-hi="छिपे गंतव्य URL की पहचान">Identifies hidden destination URLs</span></li>
+            <li><strong data-en="Domain Authenticity" data-hi="डोमेन प्रामाणिकता">Domain Authenticity</strong> — <span data-en="Checks for numbers in domain names" data-hi="डोमेन नामों में संख्याओं की जांच">Checks for numbers in domain names</span></li>
+            <li><strong data-en="Hyphen Analysis" data-hi="हाइफन विश्लेषण">Hyphen Analysis</strong> — <span data-en="Multiple hyphens are common in phishing" data-hi="फ़िशिंग में कई हाइफन सामान्य हैं">Multiple hyphens are common in phishing</span></li>
+        </ul>
+
+        <h2 data-en="🛠️ Technologies Used" data-hi="🛠️ उपयोग की गई तकनीकें">🛠️ Technologies Used</h2>
+        <div class="tech-chips">
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS3</span>
+            <span class="chip">JavaScript (ES6+)</span>
+            <span class="chip">Font Awesome 6</span>
+            <span class="chip">Google Fonts</span>
+            <span class="chip">Responsive Design</span>
+            <span class="chip">Client-Side Analysis</span>
+        </div>
+
+        <h2 data-en="🎯 Purpose & Impact" data-hi="🎯 उद्देश्य और प्रभाव">🎯 Purpose & Impact</h2>
+        <p data-en="This project was developed as part of M.S Cybersecurity curriculum to address the growing problem of online phishing and scam links. The aim is to create awareness and provide a simple tool that anyone — regardless of technical knowledge — can use to verify the safety of a URL before clicking on it." data-hi="यह परियोजना M.S साइबर सुरक्षा पाठ्यक्रम के एक भाग के रूप में ऑनलाइन फ़िशिंग और स्कैम लिंक की बढ़ती समस्या को हल करने के लिए विकसित की गई थी। लक्ष्य जागरूकता पैदा करना और एक सरल उपकरण प्रदान करना है जिसका उपयोग कोई भी कर सके।">This project was developed as part of M.S Cybersecurity curriculum to address the growing problem of online phishing and scam links. The aim is to create awareness and provide a simple tool that anyone — regardless of technical knowledge — can use to verify the safety of a URL before clicking on it.</p>
+
+        <h2 data-en="⚠️ Disclaimer" data-hi="⚠️ अस्वीकरण">⚠️ Disclaimer</h2>
+        <div class="disclaimer-box">
+            <p data-en="TrustCheck is a client-side URL analysis tool developed for educational purposes as a college project. While it performs comprehensive pattern-based analysis, it does not replace professional cybersecurity tools. Always use updated antivirus software and exercise caution when clicking unknown links." data-hi="TrustCheck एक क्लाइंट-साइड URL विश्लेषण उपकरण है जो कॉलेज प्रोजेक्ट के रूप में शैक्षिक उद्देश्यों के लिए विकसित किया गया है। हालांकि यह व्यापक पैटर्न-आधारित विश्लेषण करता है, यह पेशेवर साइबर सुरक्षा उपकरणों की जगह नहीं लेता है।">TrustCheck is a client-side URL analysis tool developed for educational purposes as a college project. While it performs comprehensive pattern-based analysis, it does not replace professional cybersecurity tools. Always use updated antivirus software and exercise caution when clicking unknown links.</p>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 TrustCheck | Fake Link Detector | Sejal G | M.S Cybersecurity</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile nav
+        document.querySelector('.hamburger').addEventListener('click', function () {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // About page language toggle
+        function aboutLang(lang) {
+            document.getElementById('aboutBtnEn').classList.toggle('active', lang === 'en');
+            document.getElementById('aboutBtnHi').classList.toggle('active', lang === 'hi');
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = el.getAttribute('data-' + lang);
+            });
+        }
+    </script>
+</body>
+</html>

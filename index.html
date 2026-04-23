@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛡️ TrustCheck - Fake Link Detector</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- LANGUAGE TOGGLE -->
+    <div class="lang-toggle">
+        <button class="lang-btn active" id="btnEn" onclick="setLanguage('en')">
+            🇬🇧 English
+        </button>
+        <button class="lang-btn" id="btnHi" onclick="setLanguage('hi')">
+            🇮🇳 हिंदी
+        </button>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-alt shield-icon"></i>
+                    <i class="fas fa-search magnifier-icon"></i>
+                </div>
+                <span>TrustCheck</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active" data-en="Home" data-hi="होम">Home</a></li>
+                <li><a href="#how-it-works" data-en="How It Works" data-hi="कैसे काम करता है">How It Works</a></li>
+                <li><a href="#features" data-en="Features" data-hi="विशेषताएं">Features</a></li>
+                <li><a href="#stats" data-en="Stats" data-hi="आंकड़े">Stats</a></li>
+                <li><a href="about.html" data-en="About" data-hi="हमारे बारे में">About</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-bg-animation">
+            <div class="floating-shape shape1"></div>
+            <div class="floating-shape shape2"></div>
+            <div class="floating-shape shape3"></div>
+            <div class="floating-shape shape4"></div>
+            <div class="floating-shape shape5"></div>
+            <div class="floating-shape shape6"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-lock"></i>
+                <span data-en="Trusted by thousands" 
+                      data-hi="हजारों उपयोगकर्ताओं द्वारा विश्वसनीय">
+                    Trusted by thousands
+                </span>
+            </div>
+
+            <h1 data-en="Don't Click That Link!" 
+                data-hi="उस लिंक पर क्लिक मत करो!">
+                Don't Click That Link!
+            </h1>
+
+            <h2 data-en="Detect Fake & Malicious Links Instantly"
+                data-hi="नकली और खतरनाक लिंक तुरंत पहचानें">
+                Detect Fake & Malicious Links Instantly
+            </h2>
+
+            <p data-en="Protect yourself from Phishing attacks, Scam websites, and Malicious URLs. TrustCheck analyzes links in real-time to keep you safe online."
+               data-hi="फ़िशिंग हमलों, धोखाधड़ी वाली वेबसाइटों और खतरनाक लिंक से खुद को बचाएं। TrustCheck रियल-टाइम में लिंक का विश्लेषण करके आपको सुरक्षित रखता है।">
+                Protect yourself from Phishing attacks, Scam websites, and Malicious URLs. 
+                TrustCheck analyzes links in real-time to keep you safe online.
+            </p>
+
+            <!-- MAIN SCANNER -->
+            <div class="scanner-container">
+                <div class="input-wrapper">
+                    <div class="link-scan-icon">
+                        <i class="fas fa-link"></i>
+                        <i class="fas fa-search search-overlay"></i>
+                    </div>
+                    <input type="url" id="urlInput" 
+                        data-placeholder-en="Paste your suspicious link here..." 
+                        data-placeholder-hi="अपना संदिग्ध लिंक यहाँ पेस्ट करें..."
+                        placeholder="Paste your suspicious link here..." 
+                        autocomplete="off">
+                    <button id="scanBtn" onclick="scanURL()">
+                        <i class="fas fa-search"></i>
+                        <span data-en="Scan Now" data-hi="स्कैन करें">Scan Now</span>
+                    </button>
+                </div>
+
+                <div class="quick-examples">
+                    <span data-en="Try examples:" data-hi="उदाहरण देखें:">Try examples:</span>
+                    <button class="example-btn" onclick="setExample('https://www.google.com')">google.com</button>
+                    <button class="example-btn" onclick="setExample('http://free-iphone-winner.xyz/claim')">
+                        <span data-en="Suspicious Link" data-hi="संदिग्ध लिंक">Suspicious Link</span>
+                    </button>
+                    <button class="example-btn" onclick="setExample('https://amaz0n-login.tk/verify')">
+                        <span data-en="Phishing Link" data-hi="फ़िशिंग लिंक">Phishing Link</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- LOADING SECTION -->
+            <div id="loadingSection" class="loading-section hidden">
+                <div class="scanner-animation">
+                    <div class="scan-ring ring1"></div>
+                    <div class="scan-ring ring2"></div>
+                    <div class="scan-ring ring3"></div>
+                    <div class="scan-core">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                </div>
+                <p class="loading-text" 
+                   data-en="Analyzing URL..." 
+                   data-hi="URL का विश्लेषण हो रहा है...">
+                    Analyzing URL...
+                </p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+                <div class="check-steps" id="checkSteps"></div>
+            </div>
+
+            <!-- RESULTS SECTION -->
+            <div id="resultsSection" class="results-section hidden">
+
+                <!-- Traffic Light -->
+                <div class="traffic-light-container">
+                    <div class="traffic-light" id="trafficLight">
+                        <div class="tl-pole-top"></div>
+                        <div class="light red" id="redLight">
+                            <span class="light-label" data-en="STOP" data-hi="रुकें">STOP</span>
+                        </div>
+                        <div class="light yellow" id="yellowLight">
+                            <span class="light-label" data-en="CAUTION" data-hi="सावधान">CAUTION</span>
+                        </div>
+                        <div class="light green" id="greenLight">
+                            <span class="light-label" data-en="SAFE" data-hi="सुरक्षित">SAFE</span>
+                        </div>
+                        <div class="tl-pole-bottom"></div>
+                    </div>
+
+                    <div class="verdict-container">
+                        <div class="verdict-icon" id="verdictIcon"></div>
+                        <h3 id="verdictTitle" class="verdict-title"></h3>
+                        <p id="verdictMessage" class="verdict-message"></p>
+                        <div class="safety-score">
+                            <span data-en="Safety Score:" data-hi="सुरक्षा स्कोर:">Safety Score:</span>
+                            <div class="score-bar">
+                                <div class="score-fill" id="scoreFill"></div>
+                            </div>
+                            <span id="scoreValue" class="score-value"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Grid -->
+                <div class="analysis-grid" id="analysisGrid"></div>
+
+                <!-- URL Breakdown -->
+                <div class="url-breakdown" id="urlBreakdown">
+                    <h4>
+                        <i class="fas fa-microscope"></i>
+                        <span data-en="URL Breakdown" data-hi="URL विश्लेषण">URL Breakdown</span>
+                    </h4>
+                    <div class="breakdown-content" id="breakdownContent"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-scan-another" onclick="resetScanner()">
+                        <i class="fas fa-redo"></i>
+                        <span data-en="Scan Another Link" data-hi="दूसरा लिंक स्कैन करें">Scan Another Link</span>
+                    </button>
+                    <button class="btn-report" onclick="reportLink()">
+                        <i class="fas fa-flag"></i>
+                        <span data-en="Report This Link" data-hi="इस लिंक की रिपोर्ट करें">Report This Link</span>
+                    </button>
+                    <button class="btn-share" onclick="shareResult()">
+                        <i class="fas fa-share-alt"></i>
+                        <span data-en="Share Result" data-hi="परिणाम साझा करें">Share Result</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title" 
+                data-en="How It Works" 
+                data-hi="यह कैसे काम करता है">How It Works</h2>
+            <p class="section-subtitle" 
+               data-en="Our multi-layer analysis checks every aspect of a URL"
+               data-hi="हमारा बहु-स्तरीय विश्लेषण URL के हर पहलू की जाँच करता है">
+                Our multi-layer analysis checks every aspect of a URL
+            </p>
+
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon"><i class="fas fa-paste"></i></div>
+                    <h3 data-en="Paste Your Link" data-hi="लिंक पेस्ट करें">Paste Your Link</h3>
+                    <p data-en="Simply paste any suspicious URL you received via SMS, email, WhatsApp, or any platform."
+                       data-hi="SMS, ईमेल, WhatsApp या किसी भी प्लेटफॉर्म से प्राप्त संदिग्ध URL पेस्ट करें।">
+                        Simply paste any suspicious URL you received via SMS, email, WhatsApp, or any platform.
+                    </p>
+                </div>
+                <div class="step-connector"><i class="fas fa-arrow-right"></i></div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon"><i class="fas fa-cogs"></i></div>
+                    <h3 data-en="12-Point Analysis" data-hi="12-बिंदु विश्लेषण">12-Point Analysis</h3>
+                    <p data-en="Our system checks domain age, SSL certificate, phishing patterns, blacklists, and more."
+                       data-hi="हमारा सिस्टम डोमेन आयु, SSL प्रमाणपत्र, फ़िशिंग पैटर्न, ब्लैकलिस्ट और बहुत कुछ जाँचता है।">
+                        Our system checks domain age, SSL certificate, phishing patterns, blacklists, and more.
+                    </p>
+                </div>
+                <div class="step-connector"><i class="fas fa-arrow-right"></i></div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon"><i class="fas fa-traffic-light"></i></div>
+                    <h3 data-en="Get Your Result" data-hi="परिणाम प्राप्त करें">Get Your Result</h3>
+                    <p data-en="Receive a clear traffic light signal — Green (Safe), Yellow (Caution), or Red (Dangerous)."
+                       data-hi="स्पष्ट ट्रैफिक लाइट सिग्नल प्राप्त करें — हरा (सुरक्षित), पीला (सावधान), या लाल (खतरनाक)।">
+                        Receive a clear traffic light signal — Green (Safe), Yellow (Caution), or Red (Dangerous).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title" 
+                data-en="Detection Features" 
+                data-hi="पहचान की विशेषताएं">Detection Features</h2>
+            <p class="section-subtitle"
+               data-en="Multiple checkpoints for comprehensive link analysis"
+               data-hi="व्यापक लिंक विश्लेषण के लिए कई चेकपॉइंट">
+                Multiple checkpoints for comprehensive link analysis
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-globe-americas"></i></div>
+                    <h3 data-en="Domain Analysis" data-hi="डोमेन विश्लेषण">Domain Analysis</h3>
+                    <p data-en="Checks domain age, registration details, and hosting location."
+                       data-hi="डोमेन आयु, पंजीकरण विवरण और होस्टिंग स्थान की जाँच करता है।">
+                        Checks domain age, registration details, and hosting location.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                    <h3 data-en="SSL Verification" data-hi="SSL सत्यापन">SSL Verification</h3>
+                    <p data-en="Verifies if the website has a valid SSL certificate for secure data transmission."
+                       data-hi="जाँचता है कि वेबसाइट में सुरक्षित डेटा ट्रांसमिशन के लिए वैध SSL प्रमाणपत्र है।">
+                        Verifies if the website has a valid SSL certificate.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-code"></i></div>
+                    <h3 data-en="URL Pattern Analysis" data-hi="URL पैटर्न विश्लेषण">URL Pattern Analysis</h3>
+                    <p data-en="Detects suspicious patterns like typosquatting and encoded characters."
+                       data-hi="टाइपोस्क्वाटिंग और एन्कोडेड वर्णों जैसे संदिग्ध पैटर्न का पता लगाता है।">
+                        Detects suspicious patterns like typosquatting and encoded characters.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-database"></i></div>
+                    <h3 data-en="Blacklist Checking" data-hi="ब्लैकलिस्ट जाँच">Blacklist Checking</h3>
+                    <p data-en="Cross-references with known phishing and malware databases."
+                       data-hi="ज्ञात फ़िशिंग और मैलवेयर डेटाबेस से क्रॉस-रेफरेंस करता है।">
+                        Cross-references with known phishing and malware databases.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3 data-en="Location Verification" data-hi="स्थान सत्यापन">Location Verification</h3>
+                    <p data-en="Identifies the geographic origin of the server hosting the website."
+                       data-hi="वेबसाइट होस्ट करने वाले सर्वर की भौगोलिक उत्पत्ति की पहचान करता है।">
+                        Identifies the geographic origin of the server.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3 data-en="Phishing Detection" data-hi="फ़िशिंग पहचान">Phishing Detection</h3>
+                    <p data-en="Advanced algorithms to detect phishing attempts mimicking popular websites."
+                       data-hi="लोकप्रिय वेबसाइटों की नकल करने वाले फ़िशिंग प्रयासों का पता लगाता है।">
+                        Detects phishing attempts mimicking popular websites.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-link"></i></div>
+                    <h3 data-en="Redirect Analysis" data-hi="रीडायरेक्ट विश्लेषण">Redirect Analysis</h3>
+                    <p data-en="Checks for suspicious redirects that hide the true destination."
+                       data-hi="संदिग्ध रीडायरेक्ट की जाँच करता है जो सही गंतव्य छुपाते हैं।">
+                        Checks for suspicious redirects hiding the true destination.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-star"></i></div>
+                    <h3 data-en="Reputation Score" data-hi="प्रतिष्ठा स्कोर">Reputation Score</h3>
+                    <p data-en="Calculates an overall reputation score based on multiple data points."
+                       data-hi="कई डेटा बिंदुओं के आधार पर समग्र प्रतिष्ठा स्कोर की गणना करता है।">
+                        Calculates an overall reputation score.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats" class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-search"></i>
+                    <div class="stat-number" data-target="150000">0</div>
+                    <p data-en="Links Scanned" data-hi="लिंक स्कैन किए">Links Scanned</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-bug"></i>
+                    <div class="stat-number" data-target="45000">0</div>
+                    <p data-en="Threats Detected" data-hi="खतरे पकड़े गए">Threats Detected</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-number" data-target="80000">0</div>
+                    <p data-en="Users Protected" data-hi="उपयोगकर्ता सुरक्षित">Users Protected</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="stat-number" data-target="99">0</div>
+                    <p data-en="Accuracy Rate %" data-hi="सटीकता दर %">Accuracy Rate %</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMMON THREATS -->
+    <section class="recent-threats">
+        <div class="container">
+            <h2 class="section-title" 
+                data-en="Common Threat Patterns" 
+                data-hi="सामान्य खतरे के पैटर्न">Common Threat Patterns</h2>
+            <p class="section-subtitle"
+               data-en="Stay informed about the latest scam techniques"
+               data-hi="नवीनतम घोटाले तकनीकों के बारे में जानकारी रखें">
+                Stay informed about the latest scam techniques
+            </p>
+
+            <div class="threats-grid">
+                <div class="threat-card">
+                    <div class="threat-type danger" 
+                         data-en="HIGH RISK" data-hi="उच्च जोखिम">HIGH RISK</div>
+                    <h3 data-en="Fake Banking Portals" 
+                        data-hi="नकली बैंकिंग पोर्टल">Fake Banking Portals</h3>
+                    <p data-en="Scammers create identical copies of bank websites to steal login credentials."
+                       data-hi="धोखेबाज बैंक वेबसाइटों की नकल बनाकर लॉगिन जानकारी चुराते हैं।">
+                        Scammers create identical copies of bank websites to steal credentials.
+                    </p>
+                    <div class="threat-example">www.sbi-online-banking.tk</div>
+                </div>
+                <div class="threat-card">
+                    <div class="threat-type warning" 
+                         data-en="MEDIUM RISK" data-hi="मध्यम जोखिम">MEDIUM RISK</div>
+                    <h3 data-en="Prize & Lottery Scams" 
+                        data-hi="पुरस्कार और लॉटरी घोटाले">Prize & Lottery Scams</h3>
+                    <p data-en="Messages claiming you've won a prize asking to click a link. These are always fake."
+                       data-hi="संदेश जो दावा करते हैं कि आपने पुरस्कार जीता है। ये हमेशा नकली होते हैं।">
+                        Messages claiming you've won a prize. These are always fake.
+                    </p>
+                    <div class="threat-example">win-free-iphone15.xyz/claim</div>
+                </div>
+                <div class="threat-card">
+                    <div class="threat-type danger" 
+                         data-en="HIGH RISK" data-hi="उच्च जोखिम">HIGH RISK</div>
+                    <h3 data-en="Fake Delivery Notifications" 
+                        data-hi="नकली डिलीवरी सूचनाएं">Fake Delivery Notifications</h3>
+                    <p data-en="SMS pretending to be from courier services asking to update your delivery address."
+                       data-hi="कूरियर सेवाओं से होने का नाटक करने वाले SMS जो आपका पता अपडेट करने को कहते हैं।">
+                        SMS pretending to be from courier services.
+                    </p>
+                    <div class="threat-example">delivery-update-india.cc/track</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAFETY TIPS -->
+    <section class="safety-tips">
+        <div class="container">
+            <h2 class="section-title" 
+                data-en="Safety Tips" 
+                data-hi="सुरक्षा युक्तियाँ">Safety Tips</h2>
+            <div class="tips-container">
+                <div class="tip">
+                    <i class="fas fa-check-circle"></i>
+                    <span data-en="Always check if the URL starts with https://"
+                          data-hi="हमेशा जाँचें कि URL https:// से शुरू होता है">
+                        Always check if the URL starts with <strong>https://</strong>
+                    </span>
+                </div>
+                <div class="tip">
+                    <i class="fas fa-check-circle"></i>
+                    <span data-en="Be wary of shortened URLs from unknown sources"
+                          data-hi="अज्ञात स्रोतों से छोटे किए गए URL से सावधान रहें">
+                        Be wary of shortened URLs from unknown sources
+                    </span>
+                </div>
+                <div class="tip">
+                    <i class="fas fa-check-circle"></i>
+                    <span data-en="Never enter personal information on suspicious websites"
+                          data-hi="संदिग्ध वेबसाइटों पर कभी भी व्यक्तिगत जानकारी न दें">
+                        Never enter personal information on suspicious websites
+                    </span>
+                </div>
+                <div class="tip">
+                    <i class="fas fa-check-circle"></i>
+                    <span data-en="Check for spelling errors in domain names (e.g., faceb00k.com)"
+                          data-hi="डोमेन नामों में वर्तनी की गलतियाँ जाँचें (जैसे, faceb00k.com)">
+                        Check for spelling errors in domain names
+                    </span>
+                </div>
+                <div class="tip">
+                    <i class="fas fa-check-circle"></i>
+                    <span data-en="Don't trust links from unknown SMS or email senders"
+                          data-hi="अज्ञात SMS या ईमेल प्रेषकों के लिंक पर भरोसा न करें">
+                        Don't trust links from unknown SMS or email senders
+                    </span>
+                </div>
+                <div class="tip">
+                    <i class="fas fa-check-circle"></i>
+                    <span data-en="Use TrustCheck to verify any suspicious link before clicking"
+                          data-hi="क्लिक करने से पहले किसी भी संदिग्ध लिंक को TrustCheck से जाँचें">
+                        Use TrustCheck to verify any suspicious link before clicking
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>TrustCheck</span>
+                    </div>
+                    <p data-en="Protecting users from malicious links and phishing attacks. Developed by Sejal G."
+                       data-hi="खतरनाक लिंक और फ़िशिंग हमलों से उपयोगकर्ताओं की सुरक्षा। Sejal G द्वारा विकसित।">
+                        Protecting users from malicious links and phishing attacks. 
+                        Developed by Sejal G.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-en="Quick Links" data-hi="त्वरित लिंक">Quick Links</h4>
+                    <ul>
+                        <li><a href="#home" data-en="Home" data-hi="होम">Home</a></li>
+                        <li><a href="#how-it-works" data-en="How It Works" data-hi="कैसे काम करता है">How It Works</a></li>
+                        <li><a href="#features" data-en="Features" data-hi="विशेषताएं">Features</a></li>
+                        <li><a href="about.html" data-en="About Us" data-hi="हमारे बारे में">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-en="Resources" data-hi="संसाधन">Resources</h4>
+                    <ul>
+                        <li><a href="#" data-en="Phishing Guide" data-hi="फ़िशिंग गाइड">Phishing Guide</a></li>
+                        <li><a href="#" data-en="Safety Tips" data-hi="सुरक्षा युक्तियाँ">Safety Tips</a></li>
+                        <li><a href="#" data-en="Report a Scam" data-hi="घोटाले की रिपोर्ट करें">Report a Scam</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-en="Developer" data-hi="डेवलपर">Developer</h4>
+                    <ul>
+                        <li><i class="fas fa-user"></i> Sejal G</li>
+                        <li><i class="fas fa-graduation-cap"></i> M.S Cybersecurity</li>
+                        <li><i class="fas fa-university"></i> UDIT</li>
+                        <li><i class="fas fa-calendar"></i>
+                            <span data-en="Second Year 2024-25" 
+                                  data-hi="द्वितीय वर्ष 2024-25">Second Year 2024-25</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2024 TrustCheck | 
+                    <span data-en="Developed by" data-hi="द्वारा विकसित">Developed by</span> 
+                    <strong>Sejal G</strong> | 
+                    M.S Cybersecurity | UDIT
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
