@@ -1,2 +1,3 @@
 # TrustCheck
 A LINK DETECTOR, to be precise a Fake link detector. Helps the user decide whether to open a certain link. After passing 16 checkpoints, the link is considered SAFE, CAUTIOUS OR DANGEROUS. With the intension to prevent scam and fraud. Made with love and will to help people become AWARE.
+There are 16 Checkpoints that will scan the entered link and help you decide if its safe to open it on your Browser. LINKS in question are the links that are sent via WHATSAPP, INSTAGRAM, ADS, SHOPPING WEBSITES, OTHER WEBSITES THAT HOST ADS OF FAKE PRODUCTS FOR SPONSORSHIP AND ALSO THE COMMON GAME ADS LINKS. Al these links can be genuine and authentic but also can be masking to be genuine. SO MY TRUSTCHECK HELPS YOU BE 100% SURE BEFORE YOU OPEN A LINK. 
